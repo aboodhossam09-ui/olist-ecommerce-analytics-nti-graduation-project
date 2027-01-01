@@ -1,0 +1,38 @@
+table Dim_Sellers
+	lineageTag: 09dc59c9-ece8-45eb-8b1c-6ffebe1a401f
+
+	column seller_id
+		dataType: string
+		lineageTag: 21236abd-22e8-4d6d-b544-02d32fa217a4
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: c2729ab5-7724-42da-ad5e-bd6c83d3e7af
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+	column seller_city
+		dataType: string
+		lineageTag: 93de1ed2-da76-4b5f-9487-1378dfa52683
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		lineageTag: 3d98a5b6-3954-4e0e-88ef-476057426832
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	partition Dim_Sellers = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(pBaseFolder & "\Cleaned_Data\olist_sellers_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+			        {"seller_id", type text}, {"seller_zip_code_prefix", type text}, {"seller_city", type text}, {"seller_state", type text}
+			    })
+			in
+			    ChangedType

@@ -1,0 +1,45 @@
+table Dim_Products
+	lineageTag: cefaec81-4ff3-4e53-8468-ac138bc52083
+
+	column product_id
+		dataType: string
+		lineageTag: fcfe1db5-de72-4e07-89d7-c6a4187631a8
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_category_name
+		dataType: string
+		lineageTag: 7196fca9-3190-4072-9e52-04ee4693cb10
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+	column product_category_clean
+		dataType: string
+		lineageTag: ef08761b-b5d9-47db-ad8b-4a65bfac1fff
+		summarizeBy: none
+		sourceColumn: product_category_clean
+
+	column product_weight_g
+		dataType: double
+		formatString: 0.00
+		lineageTag: dc2149a0-6be5-4e8f-a6eb-c76bc522fd38
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	partition Dim_Products = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(pBaseFolder & "\Cleaned_Data\olist_products_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+			        {"product_id", type text}, {"product_category_name", type text}, {"product_weight_g", type number}
+			    }),
+			    TransSource = Csv.Document(File.Contents(pBaseFolder & "\Cleaned_Data\product_category_name_translation.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    TransHeaders = Table.PromoteHeaders(TransSource, [PromoteAllScalars=true]),
+			    Merged = Table.NestedJoin(ChangedType, {"product_category_name"}, TransHeaders, {"product_category_name"}, "T", JoinKind.LeftOuter),
+			    Expanded = Table.ExpandTableColumn(Merged, "T", {"product_category_name_english"}),
+			    AddedClean = Table.AddColumn(Expanded, "product_category_clean", each if [product_category_name] = "Unknown" then "Unknown" else if [product_category_name_english] <> null then [product_category_name_english] else [product_category_name], type text),
+			    Selected = Table.SelectColumns(AddedClean, {"product_id","product_category_name","product_category_clean","product_weight_g"})
+			in
+			    Selected

@@ -1,0 +1,62 @@
+table Fact_Payments_Summary
+	lineageTag: 0bc48eb1-8b23-4361-9bdd-19941b652d49
+
+	measure 'Total Payments' = SUM(Fact_Payments_Summary[payment_total])
+		formatString: "R$" #,##0.00
+		lineageTag: b09c44df-ace1-48ae-8157-20221da0fa46
+
+	measure 'Paid Orders' = COUNTROWS(Fact_Payments_Summary)
+		formatString: #,##0
+		lineageTag: 2080c930-d106-40e3-bf99-e777aeec0c70
+
+	column order_id
+		dataType: string
+		lineageTag: 7566a607-f137-4adf-abce-415e793c3bd1
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column payment_total
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: e51a7dad-69af-4955-a77a-308d427a41fd
+		summarizeBy: sum
+		sourceColumn: payment_total
+
+	column payment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 04e392cd-e01a-4a71-a68e-b67a95b2cde9
+		summarizeBy: sum
+		sourceColumn: payment_count
+
+	column max_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: c2b016a1-0ebf-474c-8d6b-e4487905adc8
+		summarizeBy: max
+		sourceColumn: max_installments
+
+	column payment_types_used
+		dataType: string
+		lineageTag: 58e95a5d-9d72-4d9b-8b09-7936f9edf185
+		summarizeBy: none
+		sourceColumn: payment_types_used
+
+	column primary_payment_type
+		dataType: string
+		lineageTag: 4bf1b06f-1295-4217-87c6-49d003f35187
+		summarizeBy: none
+		sourceColumn: primary_payment_type
+
+	partition Fact_Payments_Summary = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(pBaseFolder & "\Master_Dataset\Payments_Summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+			        {"order_id", type text}, {"payment_total", type number}, {"payment_count", Int64.Type},
+			        {"max_installments", Int64.Type}, {"payment_types_used", type text}, {"primary_payment_type", type text}
+			    })
+			in
+			    ChangedType

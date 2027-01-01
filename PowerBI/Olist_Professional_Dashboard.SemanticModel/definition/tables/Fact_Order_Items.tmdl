@@ -1,0 +1,192 @@
+table Fact_Order_Items
+	lineageTag: 1371bc61-8b17-440a-b86c-a7ef7651d66b
+
+	measure 'Product Sales' = SUM(Fact_Order_Items[price])
+		formatString: "R$" #,##0.00
+		lineageTag: 303f6edb-0de1-4da0-8c56-6f29749ae9b3
+
+	measure 'Freight Value' = SUM(Fact_Order_Items[freight_value])
+		formatString: "R$" #,##0.00
+		lineageTag: 8cfb2f5b-af37-4e5c-a5db-342f67218fa7
+
+	measure 'Total Order Value' = SUM(Fact_Order_Items[Order_Value])
+		formatString: "R$" #,##0.00
+		lineageTag: 96761995-7ce1-45a6-b757-e5a4fe16e31d
+
+	measure 'Items Sold' = COUNTROWS(Fact_Order_Items)
+		formatString: #,##0
+		lineageTag: 91900727-ef49-46ec-8951-bfd240323b98
+
+	measure 'Unique Orders' = SUM(Fact_Order_Items[Is_First_Item_In_Order])
+		formatString: #,##0
+		lineageTag: fdd4c8f0-b1cf-4156-9957-ece6d8d02daf
+
+	measure 'Average Order Value' = DIVIDE([Total Order Value], [Unique Orders], 0)
+		formatString: "R$" #,##0.00
+		lineageTag: 88ba0b6d-b993-4c8a-98d9-acd276fc1878
+
+	measure 'Average Item Price' = AVERAGE(Fact_Order_Items[price])
+		formatString: "R$" #,##0.00
+		lineageTag: a96e2434-2780-4bf8-a3d4-4b5ab7d5590f
+
+	measure 'Freight Share %' = DIVIDE([Freight Value], [Total Order Value], 0)
+		formatString: 0.0%
+		lineageTag: 2cba7e01-774f-424d-88cc-301f61a0c8f8
+
+	measure 'Active Sellers' = DISTINCTCOUNT(Fact_Order_Items[seller_id])
+		formatString: #,##0
+		lineageTag: 82300038-ae9d-40ac-b836-7a2c27f6bc55
+
+	column order_id
+		dataType: string
+		lineageTag: 68f078e2-8914-417c-8b4f-c1dffa9559e2
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fa4586a-6329-4ac8-a241-5f1dea5106e6
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column Is_First_Item_In_Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 35e5c279-6df7-482f-9de2-d08b7e24c633
+		summarizeBy: sum
+		sourceColumn: Is_First_Item_In_Order
+
+	column order_status
+		dataType: string
+		lineageTag: 558ef9dc-f5d3-4c1b-b2c8-26954d557e58
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column Date_Validation_Status
+		dataType: string
+		lineageTag: 21d48eeb-f2da-465d-bacf-27627acab34c
+		summarizeBy: none
+		sourceColumn: Date_Validation_Status
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 42e9fa46-4357-4b4e-80a6-faf9944e7737
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+	column Purchase_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c75b3bf-ff19-4010-b42d-6912f461c4e0
+		summarizeBy: none
+		sourceColumn: Purchase_Year
+
+	column Purchase_Month
+		dataType: string
+		lineageTag: dba171f0-ccce-48aa-ab05-ff60b2136d3d
+		summarizeBy: none
+		sourceColumn: Purchase_Month
+
+	column Delivery_Days
+		dataType: double
+		formatString: 0.00
+		lineageTag: a138f63e-6ef5-4452-8737-f8f76947a515
+		summarizeBy: none
+		sourceColumn: Delivery_Days
+
+	column Late_Delivery
+		dataType: string
+		lineageTag: 192fec54-4b52-4a7b-9e3d-953d55ec53a7
+		summarizeBy: none
+		sourceColumn: Late_Delivery
+
+	column product_id
+		dataType: string
+		lineageTag: 54dd6289-c634-4e5b-894c-d96a1c8d4c31
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_category_clean
+		dataType: string
+		lineageTag: 8a3d5036-0651-41fe-8fd3-3444e265b2ab
+		summarizeBy: none
+		sourceColumn: product_category_clean
+
+	column seller_id
+		dataType: string
+		lineageTag: 4a9a15ab-b73c-4bdb-8e56-564068079feb
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_state
+		dataType: string
+		lineageTag: 9e1d1b09-03cd-4e30-872e-8e74aa4b8b3c
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column customer_id
+		dataType: string
+		lineageTag: a232c6d0-7d70-43cc-ab22-a40a2088d77f
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 52f96d25-b9f5-4028-94bf-e2303cea90a1
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: 219eec25-7ee6-4063-9056-9064e4874960
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+	column customer_state
+		dataType: string
+		lineageTag: c6aa1a02-74d0-47a5-9476-92266bf221ab
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column price
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a123d1d7-a300-4000-8ee7-8e7dcd43a077
+		summarizeBy: sum
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2c4c1635-913a-4c4a-9af8-8be633b6010b
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	column Order_Value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d05fd004-6444-43cf-af36-a625cd650cfd
+		summarizeBy: sum
+		sourceColumn: Order_Value
+
+	partition Fact_Order_Items = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(pBaseFolder & "\Master_Dataset\Olist_Master_Dataset.csv"), [Delimiter=",", Columns=30, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    SelectedCols = Table.SelectColumns(PromotedHeaders, {"order_id","order_item_id","Is_First_Item_In_Order","order_status","Date_Validation_Status","order_purchase_timestamp","Purchase_Year","Purchase_Month","Delivery_Days","Late_Delivery","product_id","product_category_clean","seller_id","seller_state","customer_id","customer_unique_id","customer_zip_code_prefix","customer_state","price","freight_value","Order_Value"}),
+			    ChangedType = Table.TransformColumnTypes(SelectedCols, {
+			        {"order_id", type text}, {"order_item_id", Int64.Type}, {"Is_First_Item_In_Order", Int64.Type},
+			        {"order_status", type text}, {"Date_Validation_Status", type text},
+			        {"order_purchase_timestamp", type datetime}, {"Purchase_Year", Int64.Type}, {"Purchase_Month", type text},
+			        {"Delivery_Days", type number}, {"Late_Delivery", type text},
+			        {"product_id", type text}, {"product_category_clean", type text},
+			        {"seller_id", type text}, {"seller_state", type text},
+			        {"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", type text}, {"customer_state", type text},
+			        {"price", type number}, {"freight_value", type number}, {"Order_Value", type number}
+			    })
+			in
+			    ChangedType

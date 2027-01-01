@@ -1,0 +1,45 @@
+table Dim_Customers
+	lineageTag: 67c6fd46-f0b8-4535-9c63-4c3e48cbb332
+
+	column customer_id
+		dataType: string
+		lineageTag: c9d184ef-b2e0-4b78-bbe7-d6f96a2b9b6e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 699d671f-e0c4-4b6a-82ba-ebf39e97d7f3
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: 98636153-1cb3-4602-b61f-50e2cae96733
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+	column customer_city
+		dataType: string
+		lineageTag: 41dd6501-135e-4a41-a1d2-18176463e890
+		summarizeBy: none
+		sourceColumn: customer_city
+
+	column customer_state
+		dataType: string
+		lineageTag: be2ba584-1fc5-4ec6-a14e-a3ed4f87f831
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	partition Dim_Customers = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(pBaseFolder & "\Cleaned_Data\olist_customers_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+			        {"customer_id", type text}, {"customer_unique_id", type text},
+			        {"customer_zip_code_prefix", type text}, {"customer_city", type text}, {"customer_state", type text}
+			    })
+			in
+			    ChangedType

@@ -1,0 +1,56 @@
+table Fact_Payments_Detail
+	lineageTag: 6d49f5a5-66c9-42d8-b2a8-cf07036d7249
+
+	measure 'Payment Value By Type' = SUM(Fact_Payments_Detail[payment_value])
+		formatString: "R$" #,##0.00
+		lineageTag: abc4e15e-48fd-4b63-82f6-9fa1b5a06f22
+
+	measure 'Payment Transactions' = COUNTROWS(Fact_Payments_Detail)
+		formatString: #,##0
+		lineageTag: 90e4211f-deee-445b-b7f1-8697b76d6040
+
+	column order_id
+		dataType: string
+		lineageTag: b9b1a737-edfa-4b61-88af-b5a20d12d69f
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d4666b8-7400-473f-b9b2-181e1a64bcfe
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column payment_type
+		dataType: string
+		lineageTag: 22b8d953-803b-4744-a29b-8545b581fcbf
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 55819381-5b05-4124-873b-f7b7305c95cd
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column payment_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3bc2040d-4b5c-4135-953e-b0fb4ea81469
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+	partition Fact_Payments_Detail = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(pBaseFolder & "\Cleaned_Data\olist_order_payments_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {
+			        {"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text},
+			        {"payment_installments", Int64.Type}, {"payment_value", type number}
+			    })
+			in
+			    ChangedType

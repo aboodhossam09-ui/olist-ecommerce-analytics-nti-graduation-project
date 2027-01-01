@@ -1,0 +1,37 @@
+relationship r_items_orders
+	fromColumn: Fact_Order_Items.order_id
+	toColumn: Dim_Orders.order_id
+
+relationship r_items_products
+	fromColumn: Fact_Order_Items.product_id
+	toColumn: Dim_Products.product_id
+
+relationship r_items_sellers
+	fromColumn: Fact_Order_Items.seller_id
+	toColumn: Dim_Sellers.seller_id
+
+relationship r_orders_date
+	fromColumn: Dim_Orders.Purchase_Date
+	toColumn: Dim_Date.Date
+
+relationship r_orders_customers
+	fromCardinality: one
+	fromColumn: Dim_Orders.customer_id
+	toColumn: Dim_Customers.customer_id
+	crossFilteringBehavior: bothDirections
+
+relationship r_payments_sum_orders
+	fromCardinality: one
+	fromColumn: Fact_Payments_Summary.order_id
+	toColumn: Dim_Orders.order_id
+	crossFilteringBehavior: bothDirections
+
+relationship r_payments_det_orders
+	fromColumn: Fact_Payments_Detail.order_id
+	toColumn: Dim_Orders.order_id
+
+relationship r_reviews_sum_orders
+	fromCardinality: one
+	fromColumn: Fact_Reviews_Summary.order_id
+	toColumn: Dim_Orders.order_id
+	crossFilteringBehavior: bothDirections

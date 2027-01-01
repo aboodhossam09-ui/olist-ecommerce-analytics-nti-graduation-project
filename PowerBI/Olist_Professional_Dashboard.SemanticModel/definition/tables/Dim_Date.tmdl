@@ -1,0 +1,37 @@
+table Dim_Date
+	lineageTag: e3cfe2c7-3392-41ba-b10d-2bb380e0e03d
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: af5afc63-608d-4594-b1ab-a324fa673971
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c76c45b1-d691-47da-af89-c6837808005b
+		summarizeBy: none
+		sourceColumn: Year
+
+	column YearMonth
+		dataType: string
+		lineageTag: a4357856-fe97-4693-80ba-b3edda08a7cb
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	partition Dim_Date = m
+		mode: import
+		source =
+			let
+			    StartDate = #date(2016, 9, 1),
+			    EndDate = #date(2018, 12, 31),
+			    DayCount = Duration.Days(EndDate - StartDate) + 1,
+			    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+			    TableFromList = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+			    ChangedType = Table.TransformColumnTypes(TableFromList, {{"Date", type date}}),
+			    AddedYear = Table.AddColumn(ChangedType, "Year", each Date.Year([Date]), Int64.Type),
+			    AddedMonth = Table.AddColumn(AddedYear, "YearMonth", each Date.ToText([Date], "yyyy-MM"), type text)
+			in
+			    AddedMonth

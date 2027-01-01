@@ -1,0 +1,59 @@
+{
+  "name": "Olist Corporate Editorial Theme",
+  "dataColors": [
+    "#0D9488",
+    "#1E3A5F",
+    "#64748B",
+    "#D97706",
+    "#0F766E",
+    "#334155",
+    "#94A3B8",
+    "#B45309"
+  ],
+  "background": "#F7F8FA",
+  "foreground": "#0B192C",
+  "tableAccent": "#0D9488",
+  "good": "#0D9488",
+  "neutral": "#64748B",
+  "bad": "#D97706",
+  "maximum": "#0D9488",
+  "center": "#94A3B8",
+  "minimum": "#CBD5E1",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B192C"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B192C"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#334155"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 4 }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "fontColor": { "solid": { "color": "#0B192C" } }, "fontSize": 12, "fontFamily": "Segoe UI Semibold" }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F7F8FA" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

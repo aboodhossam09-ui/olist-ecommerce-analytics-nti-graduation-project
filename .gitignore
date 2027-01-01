@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Large raw/intermediate datasets (excluded from public repo)
+raw_data/
+Cleaned_Data/
+*.db
+*.zip
